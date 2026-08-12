@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dataflow-speech-quality"
+license = { text = "Apache-2.0" }
+description = "Operators and pipeline for curating high-quality customer-service call scripts with DataFlow"
+authors = [{ name = "Jiapeng Mi" }]
+requires-python = ">=3.10"
+readme = "README.md"
+keywords = ["dataflow", "data-centric-ai", "llm", "asr", "call-center", "data-curation"]
+dynamic = ["version", "dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/chinaunicom-software-research/dataflow-speech-quality"
+Repository = "https://github.com/chinaunicom-software-research/dataflow-speech-quality"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["dataflow_speech_quality*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "dataflow_speech_quality.version.__version__" }
+dependencies = { file = "requirements.txt" }
+
+[tool.pytest.ini_options]
+markers = [
+    "cpu: tests that need no GPU and no LLM API access",
+]
